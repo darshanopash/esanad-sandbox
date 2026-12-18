@@ -18,8 +18,13 @@ export function validateMember(member) {
     errors.push('fullName must be a non-empty string');
   }
 
-  if (typeof member.age !== 'number' || !Number.isFinite(member.age) || member.age > MAX_MEMBER_AGE) {
-    errors.push(`age must be a number up to ${MAX_MEMBER_AGE}`);
+  if (
+    typeof member.age !== 'number' ||
+    !Number.isFinite(member.age) ||
+    member.age < 0 ||
+    member.age > MAX_MEMBER_AGE
+  ) {
+    errors.push(`age must be a number between 0 and ${MAX_MEMBER_AGE}`);
   }
 
   if (typeof member.planCode !== 'string' || !VALID_PLANS.has(member.planCode)) {

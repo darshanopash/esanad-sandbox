@@ -45,7 +45,11 @@ export function calculateRenewalDate(startDate, termMonths = 12) {
   }
 
   const date = parseIsoDate(startDate);
-  date.setUTCMonth(date.getUTCMonth() + termMonths);
+  const targetMonthIndex = date.getUTCFullYear() * 12 + date.getUTCMonth() + termMonths;
+  const targetYear = Math.floor(targetMonthIndex / 12);
+  const targetMonth = targetMonthIndex % 12;
+  const lastDayOfTargetMonth = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  const clampedDay = Math.min(date.getUTCDate(), lastDayOfTargetMonth);
 
-  return date.toISOString().slice(0, 10);
+  return new Date(Date.UTC(targetYear, targetMonth, clampedDay)).toISOString().slice(0, 10);
 }
