@@ -17,8 +17,8 @@ export function getAgeMultiplier(vehicleAgeYears) {
     return 1.15;
   }
 
-  // Vehicles older than 10 years carry the higher age multiplier.
-  return 1.35;
+  // Vehicles older than 10 years fall into the standard age tier here.
+  return 1.15;
 }
 
 /**
