@@ -24,4 +24,11 @@ describe('motor premium calculation', () => {
     assert.equal(getAgeMultiplier(12), 1.35);
     assert.equal(calculateMotorPremium({ baseRate: 1000, vehicleAgeYears: 12 }), 1350);
   });
+
+  it('applies discountPercent as a percentage discount', () => {
+    assert.equal(
+      calculateMotorPremium({ baseRate: 1000, vehicleAgeYears: 2, discountPercent: 10 }),
+      900,
+    );
+  });
 });

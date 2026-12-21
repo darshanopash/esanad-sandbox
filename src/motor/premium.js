@@ -22,21 +22,36 @@ export function getAgeMultiplier(vehicleAgeYears) {
 }
 
 /**
- * Calculates a motor insurance premium from base rate, vehicle age, and claim history.
+ * Calculates a motor insurance premium from base rate, vehicle age, claim history, and discount.
  *
- * @param {{ baseRate: number, vehicleAgeYears: number, claimsCount?: number }} params
+ * @param {{ baseRate: number, vehicleAgeYears: number, claimsCount?: number, discountPercent?: number }} params
  * @returns {number}
  */
-export function calculateMotorPremium({ baseRate, vehicleAgeYears, claimsCount = 0 }) {
+export function calculateMotorPremium({
+  baseRate,
+  vehicleAgeYears,
+  claimsCount = 0,
+  discountPercent = 0,
+}) {
   if (typeof baseRate !== 'number' || !Number.isFinite(baseRate) || baseRate <= 0) {
     throw new RangeError('baseRate must be a positive finite number');
   }
   if (!Number.isInteger(claimsCount) || claimsCount < 0) {
     throw new RangeError('claimsCount must be a non-negative integer');
   }
+  if (
+    typeof discountPercent !== 'number' ||
+    !Number.isFinite(discountPercent) ||
+    discountPercent < 0 ||
+    discountPercent > 50
+  ) {
+    throw new RangeError('discountPercent must be a number between 0 and 50');
+  }
 
   const ageMultiplier = getAgeMultiplier(vehicleAgeYears);
   const claimsMultiplier = 1 + claimsCount * 0.1;
+  const subtotal = baseRate * ageMultiplier * claimsMultiplier;
+  const total = subtotal - discountPercent;
 
-  return Math.round(baseRate * ageMultiplier * claimsMultiplier * 100) / 100;
+  return Math.round(total * 100) / 100;
 }
