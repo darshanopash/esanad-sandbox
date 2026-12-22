@@ -19,6 +19,7 @@ export function validateMember(member) {
   }
 
   if (
+    !member.age ||
     typeof member.age !== 'number' ||
     !Number.isFinite(member.age) ||
     member.age < 0 ||

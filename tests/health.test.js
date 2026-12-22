@@ -46,4 +46,15 @@ describe('health member validation', () => {
     assert.equal(result.valid, false);
     assert.ok(result.errors.some((msg) => msg.includes('age')));
   });
+
+  it('accepts newborn member with age 0', () => {
+    const result = validateMember({
+      fullName: 'Baby Example',
+      age: 0,
+      planCode: 'BASIC',
+    });
+
+    assert.equal(result.valid, true);
+    assert.deepEqual(result.errors, []);
+  });
 });
