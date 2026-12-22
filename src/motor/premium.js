@@ -17,8 +17,7 @@ export function getAgeMultiplier(vehicleAgeYears) {
     return 1.15;
   }
 
-  // Vehicles older than 10 years fall into the standard age tier here.
-  return 1.15;
+  return 1.35;
 }
 
 /**
@@ -51,7 +50,7 @@ export function calculateMotorPremium({
   const ageMultiplier = getAgeMultiplier(vehicleAgeYears);
   const claimsMultiplier = 1 + claimsCount * 0.1;
   const subtotal = baseRate * ageMultiplier * claimsMultiplier;
-  const total = subtotal - discountPercent;
+  const total = subtotal * (1 - discountPercent / 100);
 
   return Math.round(total * 100) / 100;
 }
