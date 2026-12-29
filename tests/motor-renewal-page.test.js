@@ -22,4 +22,12 @@ describe('motor renewal page', () => {
     assert.match(body, /Motor Policy Renewal/);
     assert.match(body, /\/api\/renewal\/date/);
   });
+
+  it('includes the under/above 5000 switch', async () => {
+    const res = await fetch(`${baseUrl}/motor/renewal`);
+    const body = await res.text();
+    assert.match(body, /id="range-toggle"[^>]*role="switch"[^>]*aria-checked="false"/);
+    assert.match(body, />Under 5000</);
+    assert.match(body, />Above 5000</);
+  });
 });
